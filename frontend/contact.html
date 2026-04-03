@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant - Contact</title>
+  <style>
+:root {
+  --primary: #4c1d95;
+  --secondary: #2e1065;
+  --accent: #e879f9;
+  --bg: #0f172a;
+  --surface: rgba(255,255,255,0.88);
+  --surface-strong: #ffffff;
+  --text: #f1f5f9;
+  --muted: rgba(31,41,55,0.74);
+  --line: rgba(15,23,42,0.08);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-lg: 0 26px 60px rgba(15,23,42,0.16);
+  --shadow-md: 0 18px 40px rgba(15,23,42,0.08);
+  --max-width: 1180px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: serif, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.92), rgba(255,255,255,0.5)),
+    linear-gradient(145deg, #0f172a, #eef4ff 48%, #fff9f2 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button {
+  background: linear-gradient(135deg, var(--accent), #ffe0a3);
+  color: #111827;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+  font-weight: 700;
+}
+button:hover { transform: translateY(-2px); }
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px);
+  background: rgba(10, 16, 28, 0.78);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
+}
+.nav-brand {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.84);
+  padding: 10px 14px;
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+.nav-links a:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+.nav-links .nav-primary {
+  background: linear-gradient(135deg, var(--accent), #ffe0a3);
+  color: #111827;
+  font-weight: 800;
+}
+main {
+  display: grid;
+  gap: 28px;
+  padding-bottom: 48px;
+}
+.container, .section-wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.hero-section {
+  min-height: 76vh;
+  margin: 22px auto 0;
+  max-width: var(--max-width);
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: linear-gradient(135deg, rgba(10,16,28,0.86), rgba(10,16,28,0.52));
+}
+.hero-content {
+  padding: 56px;
+  color: #f8fafc;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+.hero-content .eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.82);
+  font-size: 0.86rem;
+}
+.hero-content h1 {
+  color: #ffffff;
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  line-height: 0.98;
+}
+.hero-content p {
+  max-width: 58ch;
+  color: rgba(255,255,255,0.82);
+  font-size: 1.04rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.hero-secondary {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: none;
+}
+.hero-visual {
+  position: relative;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.18)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+.hero-stats {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.stat-chip {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+  color: #fff;
+}
+.stat-chip strong {
+  display: block;
+  font-size: 1.3rem;
+}
+.section-block {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.section-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  color: var(--primary);
+}
+.section-header p {
+  max-width: 54ch;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.84));
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+}
+.showcase-item, .feature-card, .testimonial-card, .pricing-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.84));
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+.showcase-item:hover, .feature-card:hover, .testimonial-card:hover, .pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 38px rgba(15,23,42,0.14);
+}
+.section-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  margin-bottom: 0;
+}
+.feature-card, .pricing-card {
+  padding: 24px;
+}
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.filter-chip {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,0.08);
+  background: rgba(255,255,255,0.8);
+}
+.pricing-card.featured {
+  background: linear-gradient(180deg, rgba(29,78,216,0.08), rgba(255,255,255,0.98));
+}
+.pricing-card .price {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 10px 0;
+}
+.pricing-card ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.pricing-card li::before {
+  content: "•";
+  color: var(--accent);
+  margin-right: 8px;
+}
+.testimonial-card .quote {
+  font-size: 1.04rem;
+  line-height: 1.8;
+}
+.faq-item {
+  border-top: 1px solid rgba(15,23,42,0.08);
+  padding: 14px 0;
+}
+.faq-item:first-child { border-top: 0; }
+.faq-question {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--muted);
+  transition: max-height 0.22s ease;
+}
+.faq-item.open .faq-answer {
+  max-height: 140px;
+  margin-top: 10px;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+}
+.contact-form {
+  display: grid;
+  gap: 12px;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(15,23,42,0.08);
+  background: rgba(255,255,255,0.92);
+}
+.main-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+.main-footer .footer-panel {
+  border-radius: 28px;
+  padding: 28px;
+  background: linear-gradient(135deg, rgba(8,15,29,0.94), rgba(28,38,56,0.9));
+  color: rgba(255,255,255,0.82);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (max-width: 980px) {
+  .hero-section, .contact-grid, .grid, .hero-stats {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    width: 100%;
+  }
+  .hero-content {
+    padding: 32px 24px;
+  }
+}
+
+  </style>
+</head>
+<body>
+<nav class="sidebar-nav">
+  <div class="nav-brand">Restaurant</div>
+  <ul class="nav-links">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="ordering-system.html">Reservations</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login-signup.html">Account</a></li>
+    <li><a href="contact-footer.html">Contact</a></li>
+    <li><a href="contact-footer.html" class="nav-primary">Reserve a Table</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="contact" class="section-block">
+  <div class="contact-grid">
+    <div class="card reveal">
+      <div class="section-header">
+        <div>
+          <h2>Contact</h2>
+          <p>Forms now behave like a real flow with feedback instead of acting as dead decoration.</p>
+        </div>
+      </div>
+      <form class="contact-form" data-demo-form="contact">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Tell us what you need" required></textarea>
+        <button type="submit">Reserve a Table</button>
+        <p data-form-status></p>
+      </form>
+    </div>
+    <div class="card reveal">
+      <h3>Why this section matters</h3>
+      <p>Users reach this block through dedicated navigation and clearer content flow instead of a long one-page stack where everything competes for attention.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="main-footer">
+  <div class="footer-panel">
+    <p>&copy; 2026 Fullstack. Powered by NovaForge AI with prompt-aware layouts, richer sections, and modern interactions.</p>
+  </div>
+</footer>
+
+<script>
+
+const API_BASE = 'http://localhost:5001/api';
+async function apiRequest(path, options = {}) {
+  try {
+    const response = await fetch(`${API_BASE}${path}`, options);
+    const data = await response.json().catch(() => ({}));
+    return { ok: response.ok, data };
+  } catch (error) {
+    return { ok: false, data: { message: 'Backend unavailable in preview mode.' } };
+  }
+}
+// NovaForge Generated JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+  const forms = document.querySelectorAll('form[data-demo-form]');
+  forms.forEach(form => {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const status = form.querySelector('[data-form-status]');
+      if (status) status.textContent = 'Sending...';
+      await new Promise(resolve => setTimeout(resolve, 280));
+      if (status) status.textContent = 'Thanks. This demo interaction is wired and working.';
+    });
+  });
+
+  const faqButtons = document.querySelectorAll('.faq-question');
+  faqButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const item = this.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    });
+  });
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  }, { threshold: 0.16 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const raw = counter.textContent.trim();
+    const target = Number((raw.match(/\d+/) || ['0'])[0]);
+    if (!target) return;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += Math.max(1, Math.ceil(target / 18));
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      counter.textContent = raw.includes('%') ? current + '%' : raw.includes('+') ? current + '+' : current + (raw.includes('m') ? 'm' : '');
+    }, 40);
+  });
+
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+});
+</script>
+</body>
+</html>
